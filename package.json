@@ -1,0 +1,22 @@
+{
+  "name": "anime-bot",
+  "version": "1.0.0",
+  "description": "Discord bot that listens to anime episode announcements and forwards them to a backend",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.18.0",
+    "express": "^4.21.0",
+    "dotenv": "^16.4.7"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "tsx": "^4.19.0",
+    "@types/node": "^22.10.0",
+    "@types/express": "^5.0.0"
+  }
+}

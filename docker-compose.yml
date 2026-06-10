@@ -1,0 +1,27 @@
+services:
+  bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: akira-notifier
+    restart: unless-stopped
+    env_file:
+      - .env
+    expose:
+      - "3001"
+    networks:
+      - akira-net
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: notifier-cloudflared
+    depends_on:
+      - bot
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARED_TOKEN}
+    networks:
+      - akira-net
+
+networks:
+  akira-net:
+    external: true
